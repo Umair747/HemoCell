@@ -1,0 +1,20 @@
+Pipeflow with preinlet (single WBC)
+----------------------------------
+
+This case is a single-pass WBC variant of the pipeflow-with-preinlet example.
+The domain is loaded from ``normal.stl`` and a single white blood cell is
+injected via the preinlet from the ``WBC.pos`` file.
+
+The most important adjustable variables are in the ``config.xml`` file.
+
+- ``<domain><refDirN>`` This controls how many fluid cells there are
+  perpendicular to the flow direction, i.e. the pipe diameter. One fluid cell
+  usually translates to 0.5 µm in reality, so this parameter controls the pipe
+  size.
+- ``<preInlet><parameters><Re>`` Used to calculate the driving force of the
+  pipeflow with preinlet. If you set this too high the simulation will become
+  unstable.
+- ``<domain><geometry>`` which STL file do you read in? The default is a simple
+  pipe.
+
+To change the injected WBC position or orientation, edit ``WBC.pos``.
